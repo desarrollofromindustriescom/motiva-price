@@ -8,9 +8,11 @@ import Footer from '@components/footer.astro';
 import Card from '@components/card.astro';
 import Slider from '@components/slider.astro';
 
-import P11 from '@pictures/574ed70e-4b01-4096-9b0b-7d8672bd90ca.png';
-import P21 from '@pictures/598af427-2611-4004-b345-3e2cdf861a22.png';
-import P31 from '@pictures/04631002-13e7-4559-935a-1f361e9fc46c.png';
+import P11 from '@pictures/c883ec40-e15b-4d34-896b-a8953bb943e4.png';
+import P21 from '@pictures/27f02334-ebaa-4bda-8ca7-17722db92690.png';
+import P31 from '@pictures/e374a514-ec57-4e08-864d-6e874b0e043c.png';
+import P41 from '@pictures/cbd594ac-5f42-4c9b-ab1f-7a897a19c6e8.png';
+import P51 from '@pictures/a50f441a-b44f-48ba-ba82-be1cc74ce3e8.png';
 
 const data: {
    cover: ImageMetadata;
@@ -20,43 +22,63 @@ const data: {
 }[] = [
    {
       cover: P11,
-      title: 'Página de presentación',
+      title: 'Escaparate de productos',
       features: [
-         'Página estática',
-         'Diseño ajustado a todos los dispositivos',
-         'Contiene la información del contacto',
-         'Diseño ajustado a los requerimientos del cliente',
-         'Sin cambios después de que la página esté en funcionamiento',
+         'Panel para administrar productos',
+         'Autenticación para administrador',
+         'Historial de pedidos',
+         'Modificación de información de pago',
+         'Página dinámica de productos',
+         'Imagenes, detalles y precio de productos',
+         'Categorías predefinidas',
+         'Sección de lanzamientos',
+         'Bolsa de compra con comprobante de pago',
       ],
-      price: 600,
+      price: 35e2,
    },
    {
       cover: P21,
-      title: 'Anaquel de productos',
+      title: 'Pasarela de pagos',
       features: [
-         'Incluye "Página de presentación"',
-         'Inicio de sesión para usuarios',
-         'Agregar cualquier cantidad de productos sin la ayuda de los desarrolladores',
-         'Asignar precios, nombres de productos, imágenes de referencias y características',
-         'Sección de productos con precios en la página de usuarios',
-         'Formulario de contacto',
+         'Incluye "Escaparate de productos"',
+         'Categorias dinamicas para productos',
+         'Carrito de compras con pasarela de pago',
+         'Pago con tarjetas de crédito y débito, transferencias y efectivo',
+         'Nuevo usuario para cliente',
+         'Historial de compras para cliente',
+         'Contenido alojado en servidor seguro',
+         'Descargas de contenido digital',
+         'Contacto 0 con cliente para entrega de contenido',
       ],
-      price: 2800,
+      price: 67e2,
    },
    {
       cover: P31,
-      title: 'Compra de productos',
+      title: 'Streaming de talleres',
       features: [
-         'Incluye "Página de presentación"',
-         'Incluye "Anaquel de productos"',
-         'Historial de órdenes',
-         'Asignar cantidad disponible de productos',
-         'Carrito de compras',
-         'Pasarela de pago en línea incluyendo tarjetas MasterCard, VISA y American Express',
-         'Seguimiento de compra para cliente',
-         'Etapas para el despacho de productos',
+         'Incluye "Pasarela de pagos"',
+         'Configuración de streaming en vivo',
+         'Pago y verificación de acceso a streaming',
+         'Chat en vivo para clientes',
       ],
-      price: 5900,
+      price: 75e2,
+   },
+   {
+      cover: P41,
+      title: 'Proyectos separados',
+      features: [
+         'Incluye "Streaming de talleres"',
+         'Se dividen los proyectos en diferentes dominios',
+         'Mejor administracón de contenido y clientes',
+         'Cada proyecto tiene su propio panel de administración e historial',
+      ],
+      price: 85e2,
+   },
+   {
+      cover: P51,
+      title: 'Publicidad',
+      features: ['Agregar publicidad en el sitio web', 'Panel para ver ingresos por publicidad'],
+      price: 50e1,
    },
 ];
 ---
@@ -70,10 +92,6 @@ const data: {
          type="image/svg+xml"
          href="/favicon.svg"
       />
-      <link
-         rel="icon"
-         href="/favicon.ico"
-      />
       <meta
          name="viewport"
          content="width=device-width"
@@ -82,11 +100,11 @@ const data: {
          name="generator"
          content={Astro.generator}
       />
-      <title>DGrade Cotización</title>
+      <title>Motiva Cotización</title>
    </head>
    <body class="flex flex-col items-start justify-start w-full min-h-dvh">
       <Header />
-      <main class="w-full flex-auto bg-main grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 sm:gap-6 sm:p-6 lg:gap-10 lg:p-10">
+      <main class="w-full flex-auto bg-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-4 sm:gap-6 sm:p-6 lg:gap-10 lg:p-10">
          {data.map(({ cover, features, price, title }, index) => (
             <Card
                cover={cover}
